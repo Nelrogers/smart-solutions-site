@@ -399,7 +399,7 @@
       rl.appendChild(f1); rr.appendChild(f2);
     }
     r.classList.toggle('ssp-sobrio', !!m.sobrio);
-    var rot = m.nome + ': ' + m.tema.charAt(0).toLowerCase() + m.tema.slice(1) + '. ' + m.chamada + '. ' + m.acao + '.';
+    var rot = m.nome + ': ' + m.tema + '. ' + m.chamada + '. ' + m.acao + '.';
     if (m.dado) rot += ' ' + m.dado.valor + ' ' + m.dado.texto + ' (' + m.dado.fonte + ').';
     if (m.selos) rot += ' ' + m.selos[0] + '. ' + m.selos[1] + '.';
     r.setAttribute('aria-label', rot + ' Apoio SMART SOLUTIONS.');
