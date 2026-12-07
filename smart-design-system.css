@@ -1,0 +1,202 @@
+/* SMART SOLUTIONS | sistema visual institucional
+   Referência: os cinco quadros do Guia — luz no topo, esmaecimento inferior,
+   contorno discreto e presença no hover; sem modificar texto ou layout funcional. */
+:root {
+  --ss-panel-top: #fff;
+  --ss-panel-edge: #d0e2e8;
+  --ss-panel-accent: #199369;
+  --ss-panel-focus: #2388b5;
+  --ss-panel-shadow: rgba(15,55,76,.075);
+  --ss-panel-halo: rgba(20,106,103,.14);
+  --ss-panel-radius: 22px;
+
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --ss-panel-top:#142b40;--ss-panel-edge:#345269;--ss-panel-accent:#66df93;--ss-panel-focus:#4db0e8;--ss-panel-shadow:rgba(0,0,0,.14);--ss-panel-halo:rgba(77,176,232,.18);
+  }
+}
+:root[data-theme="dark"] {
+  --ss-panel-top:#142b40;--ss-panel-edge:#345269;--ss-panel-accent:#66df93;--ss-panel-focus:#4db0e8;--ss-panel-shadow:rgba(0,0,0,.14);--ss-panel-halo:rgba(77,176,232,.18);
+}
+/* As áreas com conteúdo já escuro mantêm a respectiva paleta e contraste. */
+:root :is(#contato,#privacidade,.hero,.ev,.mat,.dkp){
+  --ss-panel-top:#142c43;--ss-panel-edge:#31506a;--ss-panel-accent:#66df93;--ss-panel-focus:#4db0e8;--ss-panel-shadow:rgba(0,0,0,.12);--ss-panel-halo:rgba(77,176,232,.17);
+}
+/* Páginas P1.2 usam fundo claro intencional; painéis de resultados são claros
+   mesmo quando integrados às páginas clássicas em modo escuro. */
+:root :is(.p12-main,.p12-teaser,.p12-results) {
+  --ss-panel-top:#fff;--ss-panel-edge:#d0e2e8;--ss-panel-accent:#199369;--ss-panel-focus:#2388b5;--ss-panel-shadow:rgba(15,55,76,.075);--ss-panel-halo:rgba(20,106,103,.14);
+}
+/* Resolve the gradients at each component so dark, light and nested surfaces
+   inherit their own palette instead of the root's computed gradient. */
+main :is(.card,.kpi,.kmain,.insight,.focus,.vcard,.stp,.cardw,.sc,.pti,.news a,.p12-card,.p12-mini,.p12-axis,.p12-article,.fq,.gld,.mtd,.pld,.smart-maturity,.dxb,.blk,.ev-for,.ev-price,.ev-sp,.ev-day li,.bar,.mat,.p12-results),
+main #privacidade .lg :is(article,details) {
+  --ss-panel-fade: linear-gradient(180deg,var(--ss-panel-top) 0%,color-mix(in srgb,var(--ss-panel-top) 72%,transparent) 48%,color-mix(in srgb,var(--ss-panel-top) 8%,transparent) 100%);
+  --ss-panel-calm: linear-gradient(180deg,var(--ss-panel-top) 0%,color-mix(in srgb,var(--ss-panel-top) 78%,transparent) 65%,color-mix(in srgb,var(--ss-panel-top) 48%,transparent) 100%);
+}
+/* Família principal de superfícies; a cor do fundo real aparece na base. */
+main :is(.card,.kpi,.kmain,.insight,.focus,.vcard,.stp,.cardw,.sc,.pti,.news a,.p12-card,.p12-mini,.p12-axis,.p12-article,.fq,.gld,.mtd,.pld,.smart-maturity,.dxb,.blk,.ev-for,.ev-price,.ev-sp,.ev-day li),
+main #privacidade .lg :is(article,details),
+main #contato .card,
+main .cg5 .card,
+main .p12-results {
+  background-color:transparent;
+  background-image:var(--ss-panel-fade);
+  border:1px solid var(--ss-panel-edge);
+  border-radius:var(--ss-panel-radius);
+  box-shadow:0 10px 24px -22px var(--ss-panel-shadow);
+  transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s ease;
+  min-width:0;
+}
+/* Conteúdo longo, formulários e informação operacional conservam mais opacidade.
+   Sem elevação de painéis grandes ou de controles em uso. */
+main :is(.prof,.fc,.fb,.dgl,.dgr,.p12-axis,.p12-article,.smart-maturity,.dxb,.blk,.gld,.mtd,.pld,.mat,.bar,#det,.p12-results),
+main #privacidade .lg :is(article,details) {
+  background-image:var(--ss-panel-calm);
+}
+main :is(.bar,.mat) {
+  background-color:transparent;
+  border-color:var(--ss-panel-edge);
+  border-radius:var(--ss-panel-radius);
+  transition:background-color .24s,border-color .24s,box-shadow .24s;
+}
+main :is(.bar,.mat):focus-within {border-color:var(--ss-panel-accent);box-shadow:0 0 0 2px var(--ss-panel-halo)}
+/* O fundo fica encorpado, a borda ganha vida e o conteúdo não é esmaecido. */
+@media (hover:hover) and (pointer:fine) {
+  main :is(.card,.kpi,.kmain,.insight,.focus,.vcard,.stp,.cardw,.sc,.pti,.news a,.p12-card,.p12-mini,.p12-axis,.p12-article,.fq,.gld,.mtd,.pld,.smart-maturity,.dxb,.blk,.ev-for,.ev-price,.ev-sp,.ev-day li):hover,
+  main .cg5 .card:hover,
+  main #contato .card:hover,
+  main #privacidade .lg :is(article,details):hover{
+    background-color:var(--ss-panel-top);
+    border-color:var(--ss-panel-accent);
+    box-shadow:0 0 0 1px var(--ss-panel-halo),0 14px 30px -19px var(--ss-panel-halo);
+    transform:none;
+  }
+  main :is(.cg>.card,.smart-offers .card,.p12-card-grid>.p12-card,.p12-case-grid>.p12-mini,.stp,.news a,.sc,.pti,.kpi):hover {
+    transform:translateY(-3px);
+  }
+  main :is(.prof,.fc,.fb,.dgl,.dgr,.rg>.card,.p12-article,.p12-axis,.fq,.gld):hover {transform:none}
+}
+/* Teclado: mesmo destaque, sem forçar uma ação que o cartão não oferece. */
+main :is(.card,.stp,.p12-card,.p12-mini,.p12-axis,.p12-article,.fq,.gld,.mtd,.pld,.sc,.pti,.news a):focus-within,
+main #privacidade .lg details:focus-within {
+  border-color:var(--ss-panel-accent);
+  background-color:var(--ss-panel-top);
+  box-shadow:0 0 0 2px var(--ss-panel-halo);
+}
+main :is(a,button,summary,input,textarea,select):focus-visible,
+header :is(a,button):focus-visible,
+footer a:focus-visible {
+  outline:2px solid var(--ss-panel-focus);
+  outline-offset:3px;
+}
+/* Estados ativos/open mantêm significado sem depender de hover. */
+main .stp.on,
+main :is(.fq,.gld,.mtd,.pld,.ev-sp)[open],
+main #privacidade .lg details[open] {
+  border-color:var(--ss-panel-accent);
+}
+main :is(.card,.p12-card,.p12-axis,.p12-article) h3,
+main :is(.p12-mini,.stp) h3 {text-wrap:balance;overflow-wrap:anywhere}
+main :is(.card,.p12-card,.p12-article,.p12-axis,.stp,.p12-mini) p {
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+}
+/* Arranjo da informação: síntese e números centralizados,
+   leitura e escolhas comerciais alinhadas à esquerda. */
+main :is(.card.ctr,.kpi,.p12-mini) {text-align:center}
+main :is(.smart-offers .card,.p12-card,.p12-article,.p12-axis,.card.tc,.prof,.fc,.fb,.stp) {text-align:left}
+main :is(.p12-card,.p12-axis,.p12-article) :is(ul,ol) {text-align:left}
+main :is(.lead,.p12-section>.p12-wrap>p) {text-wrap:pretty}
+main .p12-result-head p {text-align:center}
+main .p12-pillar strong {line-height:1.4}
+main .p12-pillar p {margin-top:5px}
+main .p12-axes {align-items:start}
+main :is(.cg,.p12-card-grid,.p12-case-grid) {align-items:stretch}
+main .smart-offers .card {align-items:stretch}
+main .smart-offers .card>.btn {margin-top:auto}
+main .smart-offers .card>.p12-link {text-align:center;align-self:center;margin-top:0}
+main :is(.card.ctr,.p12-card) {min-width:0}
+main .card.ctr>.ref,main .card.ctr>.refs {margin-top:auto}
+main .card.ctr>:is(.ref,.refs) {margin-bottom:0}
+main .card.ctr>p {margin-bottom:16px}
+main .p12-card>.p12-link {margin-top:auto}
+main .card.tc .tbtn {margin-top:auto;align-self:flex-start}
+main .p12-case-grid .p12-mini {display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+main .p12-case-grid .p12-mini strong {margin-top:auto;font-variant-numeric:tabular-nums}
+main .p12-case-grid .p12-mini h3 {margin-bottom:12px}
+main .p12-results {padding:clamp(18px,3.5vw,36px)}
+main :is(.p12-results,.p12-article,.prof,.dgr,.fc,.fb) :is(p,li) {text-wrap:pretty}
+main .prof .tp p {text-align:left;hyphens:auto}
+@media(min-width:1080px){
+  main .prof .tp p {text-align:justify;hyphens:auto}
+}
+/* Selos e atalhos: borda fina, sem animações concorrentes. */
+main :is(.badge,.ref,.chip,.p12-kicker,.tags li,.ic,.roles .r2) {max-width:100%}
+main :is(.ref,.chip,.badge,.tags li,.roles .r2,.gnav a,.tabs button,.ex button),
+header nav a,.p12-nav nav a {
+  transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+main :is(.ref,.badge,.chip,.tags li,.roles .r2,.gnav a) {overflow-wrap:anywhere}
+main .ref {justify-content:center;text-align:center}
+main :is(.gnav,.refs,.chips,.tags) {row-gap:8px}
+@media(hover:hover) and (pointer:fine){
+  main :is(.ref,.chip,.badge,.gnav a,.tabs button,.ex button):hover{
+    border-color:var(--ss-panel-accent);
+    box-shadow:0 0 0 1px var(--ss-panel-halo);
+  }
+  header nav a:hover,.p12-nav nav a:hover{color:#66df93}
+}
+main :is(.ic,.p12-letter){transition:border-color .24s,box-shadow .24s}
+main .card:hover .ic{border-color:var(--ss-panel-accent)}
+main .p12-axis:focus-within .p12-letter{box-shadow:0 0 0 2px var(--ss-panel-halo)}
+/* Páginas em si conservam o degradê institucional existente.
+   Harmonizamos apenas a junção entre as novas seções e o conteúdo vizinho. */
+main#topo #metodologia-smart{background:linear-gradient(180deg,var(--ss-light-c,#e8f3ef),var(--ss-light-d,#f2f7f7))}
+main#topo #resultados-comerciais.p12-teaser{background:linear-gradient(180deg,var(--ss-light-e,#f6f9fc),var(--ss-light-e,#f6f9fc))}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) main#topo .p12-teaser :is(h2,p,.p12-link){color:#e8f1ff}
+  :root:not([data-theme="light"]) main#topo .p12-teaser .p12-results :is(p,h3){color:#30475b}
+  :root:not([data-theme="light"]) main#topo .p12-teaser .p12-kicker{color:#a9dfe4}
+  :root:not([data-theme="light"]) main#topo .p12-teaser .p12-results .p12-kicker{color:#27677e}
+}
+:root[data-theme="dark"] main#topo .p12-teaser :is(h2,p,.p12-link){color:#e8f1ff}
+:root[data-theme="dark"] main#topo .p12-teaser .p12-results :is(p,h3){color:#30475b}
+:root[data-theme="dark"] main#topo .p12-teaser .p12-kicker{color:#a9dfe4}
+:root[data-theme="dark"] main#topo .p12-teaser .p12-results .p12-kicker{color:#27677e}
+/* Resultados dentro do painel claro, mesmo no modo escuro. */
+main .p12-results {background-image:linear-gradient(180deg,#f1f9f8,#e5f0f3);color:#102b40}
+main .p12-results .p12-mini {color:#102b40}
+main .p12-results .p12-mini h3{color:#102b40!important}
+main .p12-results .p12-result-head p{color:#30475b!important}
+main .p12-results .p12-note{color:#456174!important}
+/* Painéis operacionais e campos continuam permitindo leitura, desenho e entrada. */
+main .rg>.card,main .kmain,main .dgr,main .fc,main .fb {background-image:var(--ss-panel-calm)}
+main .ev-day li{padding:20px}
+main .ev-for{padding:24px}
+main .ev-sp{overflow:visible}
+/* Toque e acessibilidade: o padrão existe mesmo sem cursor; nenhuma animação obrigatória. */
+@media(max-width:700px){
+  :root{--ss-panel-radius:18px}
+  main :is(.cg,.p12-card-grid,.p12-case-grid){gap:12px}
+  main .smart-offers .card>.btn{min-height:48px}
+  main .p12-axis{padding:20px}
+  main .p12-article{text-align:left}
+  main .prof .tp p{text-align:left}
+  main .p12-case-grid .p12-mini{padding:18px}
+  main .p12-card{padding:20px}
+  main :is(.ref,.badge,.chip,.gnav a){white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  main :is(.card,.kpi,.kmain,.insight,.focus,.vcard,.stp,.cardw,.sc,.pti,.news a,.p12-card,.p12-mini,.p12-axis,.p12-article,.fq,.gld,.mtd,.pld,.smart-maturity,.dxb,.blk,.ev-for,.ev-price,.ev-sp,.ev-day li,.ref,.chip,.badge,.gnav a,.tabs button,.ex button),
+  header nav a,.p12-nav nav a {transition:none!important;transform:none!important}
+}
+
+/* O painel pai não compete com um cartão interno que recebe o foco. */
+@media(hover:hover) and (pointer:fine){
+  main :is(.p12-axis,.p12-article,.prof,.dgr,.fc,.fb):hover{
+    box-shadow:0 0 0 1px var(--ss-panel-halo);
+  }
+}
