@@ -1,0 +1,45 @@
+/* Rodapé institucional: reproduz a composição, a paleta e a tipografia
+   do rodapé da página inicial nas páginas P1.2/P2, sem afetar o conteúdo. */
+footer.ft-p2{
+  background:#03070c;color:#8fa3bd;text-align:left;padding:26px 0 18px;
+  font:400 13.5px/1.5 "DM Sans",system-ui,sans-serif;border-top:1px solid #10233b
+}
+footer.ft-p2 .w{max-width:1080px;margin:0 auto;padding:0 clamp(14px,2vw,22px)}
+footer.ft-p2 .ft-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:18px 40px;align-items:start}
+footer.ft-p2 .ft-b{display:flex;gap:12px;align-items:center;min-width:0}
+footer.ft-p2 .ft-b img{height:46px;width:auto;margin:0;flex:none}
+footer.ft-p2 .fbn{display:block;font-size:16px;line-height:1.2;color:#fff}
+footer.ft-p2 .bn{font-weight:800;letter-spacing:.015em;font-size:15px;color:#fff;white-space:nowrap}
+footer.ft-p2 .bn b{font-weight:800;color:#4ac998}
+footer.ft-p2 .fbn em{display:block;font-style:normal;color:#9fb6d1;font-size:13px;margin-top:1px;font-weight:500}
+footer.ft-p2 .ft-b small{display:block;margin-top:2px;font-size:13px}
+footer.ft-p2 .ft-b .ft-motto{max-width:29ch;margin-top:6px;line-height:1.4}
+footer.ft-p2 .ft-h{display:block;margin:0 0 6px;font:700 13px/1.2 Sora,system-ui,sans-serif;color:#dbe9f8}
+footer.ft-p2 .ft-n{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;align-content:start}
+footer.ft-p2 .ft-n .ft-h{grid-column:1/-1}
+footer.ft-p2 a{color:#c4d6ea;text-decoration:none;overflow-wrap:anywhere}
+footer.ft-p2 a:hover,footer.ft-p2 a:focus-visible{color:#66df93}
+footer.ft-p2 a:focus-visible{outline:2px solid #4db0e8;outline-offset:3px}
+footer.ft-p2 .ft-c{display:grid;gap:3px;min-width:0}
+footer.ft-p2 .fs{display:flex;justify-content:flex-start;gap:10px;margin:6px 0 14px}
+footer.ft-p2 .fs a{display:inline-flex;flex:none;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;border:1px solid #1d4468;color:#d8e8ff;transition:border-color .2s,color .2s,box-shadow .2s}
+footer.ft-p2 .fs a:hover{border-color:#66df93;color:#66df93;box-shadow:0 0 0 3px rgba(102,223,147,.15)}
+footer.ft-p2 .fs svg{width:16px;height:16px;fill:currentColor}
+footer.ft-p2 .ft-z{margin:16px 0 0;padding-top:12px;border-top:1px solid #10233b;font-size:12.5px;display:flex;flex-wrap:wrap;gap:3px 18px}
+@media(max-width:760px){
+ footer.ft-p2 .ft-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ footer.ft-p2 .ft-b{grid-column:1/-1}
+}
+@media(max-width:520px){
+ footer.ft-p2{padding:20px 0 28px}
+ footer.ft-p2 .ft-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px}
+ footer.ft-p2 .ft-z{margin-top:10px;padding-top:10px;font-size:12px;line-height:1.4;gap:3px 12px}
+ footer.ft-p2 .ft-n{grid-template-columns:1fr;gap:5px}
+ footer.ft-p2 .ft-b .ft-motto{max-width:none}
+ footer.ft-p2 .fs a{width:40px;height:40px}
+}
+@media(max-width:350px){
+ footer.ft-p2 .ft-g{grid-template-columns:1fr}
+ footer.ft-p2 .ft-n{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){footer.ft-p2 .fs a{transition:none}}
