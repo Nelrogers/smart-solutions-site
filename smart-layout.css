@@ -1,0 +1,173 @@
+/* SMART SOLUTIONS | P2.1 — harmonia e ritmo
+   Uma única escala de espaçamento para as dez páginas.
+   Preserva a identidade, os degradês, o conteúdo e as interações existentes. */
+:root{
+  --ss-layout-width:1080px;
+  --ss-layout-gutter:clamp(14px,2vw,22px);
+  --ss-space-section:clamp(20px,2.8vw,32px);
+  --ss-space-card:clamp(14px,1.65vw,20px);
+  --ss-space-grid:12px;
+  --ss-space-text:10px;
+}
+
+/* Mesmo enquadramento da página inicial, sem modificar a largura da campanha. */
+main .w,.p12-wrap{max-width:var(--ss-layout-width);margin-inline:auto}
+.p12-wrap{width:calc(100% - 2 * var(--ss-layout-gutter));max-width:calc(var(--ss-layout-width) - 44px)}
+main .w{padding-inline:var(--ss-layout-gutter)}
+main>section,main .p12-section,main.ev>section{padding-block:var(--ss-space-section)}
+main .p12-section+.p12-section{padding-top:calc(var(--ss-space-section) * .7)}
+main .p12-teaser{padding-block:var(--ss-space-section)}
+main .smart-gradient-bridge{height:clamp(38px,5vw,64px)}
+main>.p12-bridge{height:clamp(36px,5vw,64px)}
+main>.p12-hero{padding:clamp(28px,4vw,48px) 0 clamp(20px,2.6vw,32px);text-align:center}
+main>.p12-hero .p12-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+main>.p12-hero h1{font-size:clamp(1.85rem,3.5vw,2.85rem);line-height:1.16;max-width:850px;margin:0 auto;text-wrap:balance}
+main>.p12-hero p{font-size:clamp(1rem,1.45vw,1.12rem);line-height:1.55;margin:0 auto;max-width:760px;text-wrap:pretty}
+main>.p12-hero .p12-btn{margin:4px auto 0}
+main .hero h1,main.ev h1{text-align:center;text-wrap:balance;margin-inline:auto}
+main .hero h2,main section h2,main .p12-section h2,main .p12-article h2{
+  text-align:center;text-wrap:balance;margin:0 auto var(--ss-space-text);
+  max-width: min(100%, 850px);line-height:1.22;
+}
+main .p12-section h2{font-size:clamp(1.45rem,2.6vw,1.95rem)}
+main .p12-section>.p12-wrap>.p12-kicker,
+main .p12-form>.p12-kicker,main .p2-form>.p12-kicker,main .p2-side>.p12-kicker,
+main .p12-article>.p12-kicker{display:block;text-align:center;margin:0 auto 6px;max-width:100%}
+main .p12-section>.p12-wrap>p,main .p12-section>.p12-wrap>.p2-intro{
+  text-align:center;margin:0 auto 14px;max-width:780px;text-wrap:pretty;
+}
+main .lead,main .follow .lead{margin:0 auto 14px;max-width:740px;line-height:1.55;text-align:center}
+main .p12-section>.p12-wrap>.p12-draft{padding:10px 14px;max-width:850px}
+main .p12-section>.p12-wrap>.p12-note{margin:10px auto 0!important}
+main .p12-teaser .p12-btn{margin-top:10px}
+main .p12-teaser .w>p{margin:8px auto 12px;max-width:760px;text-wrap:pretty}
+main .hbar,main .dgw .hbar{margin:5px auto 8px}
+
+/* Superfícies: conteúdo dentro da mesma régua; títulos e selos centrados,
+   explicações extensas, listas, formulário e dados operacionais à esquerda. */
+main :is(.cg,.cg5,.rg,.fg,.dg,.kpis,.kgrp,.steps3,.tcg,.tg,.news,.lg,.p12-card-grid,.p12-case-grid,.p12-axes,.p2-grid,.p2-steps,.p2-form-layout){gap:var(--ss-space-grid)}
+main .p2-grid,main .p2-steps{margin-top:14px}
+main .p12-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+main :is(.p12-card,.p12-axis,.p12-mini,.p12-article,.p2-card,.p2-form,.p2-side,.p2-review,.card.ctr,.smart-offers .card,.card.tc,.stp,.cardw,.news a,.ev-for,.ev-price,.ev-day li){padding:var(--ss-space-card)}
+main :is(.p12-card,.p2-card,.smart-offers .card,.card.tc){gap:8px}
+main :is(.p12-card,.p12-axis,.p12-mini,.smart-offers .card,.card.ctr,.stp,.card.tc,.cardw) h3{
+  text-align:center;text-wrap:balance;margin:0 auto 6px;max-width:100%;line-height:1.35
+}
+main :is(.p12-card,.p2-card,.smart-offers .card)>.p12-kicker{
+  display:block;align-self:center;text-align:center;max-width:100%;line-height:1.4;letter-spacing:.07em;
+}
+main .p12-section .p12-card h3{font-size:clamp(1.02rem,1.45vw,1.16rem)}
+main .p12-card p{margin:0 0 8px;line-height:1.5;font-size:1rem}
+main .p12-card ul{margin:0 0 10px;padding-inline-start:19px;line-height:1.5}
+main .p12-card li+li{margin-top:3px}
+main .p12-card>.p12-btn{width:100%;max-width:100%;align-self:stretch;margin-top:auto}
+main .p12-card>.p12-link{align-self:center;text-align:center;margin-top:4px;line-height:1.4}
+main .p12-card>.p12-btn+.p12-link{margin-top:2px}
+main .p12-btn{min-height:44px;padding:9px 16px;white-space:normal;overflow-wrap:break-word}
+main .p2-card .p2-deliver{padding-top:9px;margin:2px 0 8px;font-size:.95rem}
+main .p2-steps .p12-card{align-items:center;text-align:center}
+main .p2-number{width:38px;height:38px;font-size:1.1rem}
+main .p2-center{margin-top:12px}
+main .p2-callout{max-width:760px}
+main .p2-callout>.p12-btn{width:auto;align-self:center}
+main .p12-pillar{margin:12px 0;grid-template-columns:38px minmax(0,1fr);gap:9px}
+main .p12-letter{width:38px;height:38px;font-size:1.25rem}
+main .p12-axis h3{font-size:1.4rem}
+main .p12-pillar p{margin:3px 0;line-height:1.48}
+main .p12-article{margin:0 0 12px;scroll-margin-top:105px}
+main .p12-article .p12-source{text-align:center;margin:4px auto 10px}
+main .p12-article>p,main .p12-article>ul,main .p12-article>ol{max-width:850px;margin-inline:auto}
+main .p12-article>p{margin-block:8px;line-height:1.6}
+main .p12-results{margin:12px auto;padding:var(--ss-space-card)}
+main .p12-result-head strong{margin:6px 0}
+main .p12-result-head p{margin:6px auto 12px}
+main .p12-case-grid .p12-mini{padding:14px}
+main .p12-note{margin:10px 0 0!important;line-height:1.5}
+main .smart-offers .card>.btn{margin-top:auto}
+main .card.ctr>p{margin-bottom:8px}
+main .card.ctr>.ref,main .card.ctr>.refs{margin-top:auto}
+main :is(.gnav,.refs,.chips,.tags,.tabs,.cta,.p2-actions){row-gap:6px;column-gap:8px}
+main .gnav{margin-bottom:12px}
+main .tabs{margin:10px auto}
+main .gnav a,main .tabs button{min-height:36px}
+main .cg5 .card{padding:16px 12px}
+main .cg5::before{top:38px}
+main .cg5 .ic{width:44px;height:44px;margin-bottom:8px}
+main #comecar .facts .card{padding:16px}
+main #provas .cg.tcg{gap:var(--ss-space-grid)}
+main #parceiros{padding-block:var(--ss-space-section)}
+main .ptw{margin-top:14px}
+main .prof .nr{margin-bottom:10px;padding:14px}
+main .prof .tp p{margin-bottom:10px}
+main .prof .tp h4{text-align:center}
+main .lg article{padding:14px 16px}
+main .lg article h3{text-align:center}
+main .lg summary{min-height:46px;padding:9px 14px}
+main .lg .dd{padding:0 14px 14px}
+main .vsec.vend{padding:16px 0 0}
+main .ev-hero{padding:var(--ss-space-section) 0!important}
+main.ev :is(.ev-grid,.ev-two,.ev-info,.ev-inv,.ev-who,.ev-orgr){gap:clamp(12px,2vw,24px)}
+main .ev-copy{text-align:center}
+main .ev-copy :is(.ev-links,.ev-cred){justify-content:center}
+main .ev-copy p{margin-inline:auto}
+main .ev-for{padding:var(--ss-space-card)}
+/* Rodapé das páginas novas segue a mesma moldura, sem disputar atenção. */
+.p12-footer{padding:20px 0}
+.p12-footer .p12-wrap{gap:12px;align-items:flex-start}
+.p12-footer p{margin:6px 0}
+.p12-footer a{display:inline-block;margin:4px 10px 4px 0}
+.p12-nav .p12-wrap{gap:10px;padding:9px 0}
+.p12-nav nav{gap:8px 14px;justify-content:center}
+.p12-nav .p12-btn{min-height:40px}
+.p12-brand .ss-brand-accent{color:#66df93;background:linear-gradient(90deg,#4db0e8,#66df93);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.p12-nav nav a[aria-current=page]{color:#eef5ff;position:relative}
+.p12-nav nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,#4db0e8,#66df93);border-radius:2px}
+
+/* Diagnóstico: formulário compacto com campos alinhados pela base,
+   hierarquia dos rótulos clara, área de toque e legibilidade preservadas. */
+main .p2-form-layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+main .p2-form .p2-fields{gap:12px;margin:10px 0}
+main .p2-form .p2-fields label{gap:5px;display:grid;grid-template-rows:auto 1fr;align-items:end}
+main .p2-form .p2-fields label>span.p2-label{display:block;color:inherit}
+main .p2-form .p2-fields label>span.p2-label>span{color:#137d61}
+main .p2-form :is(input,select,textarea),main .p2-review textarea{min-height:46px;padding-block:9px}
+main .p2-form label>*:last-child{align-self:end}
+main .p2-privacy{margin:10px 0!important}
+main .p2-form .p12-btn,main .p2-review .p12-btn{min-height:46px}
+main .p2-process{margin:4px 0 8px}
+main .p2-process li{padding:5px 0}
+main .p2-process p{margin:2px 0 4px}
+main .p2-side>p{margin-bottom:5px}
+main .p2-review{margin:12px 0 0}
+main .p2-actions{margin-top:8px}
+main #p2-status:empty{margin:0}
+@media(min-width:1000px){
+  /* 8 consultorias em duas linhas; 7 trilhas em 4+3, última linha equilibrada. */
+  main .p2-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+  main .p2-grid>.p2-card{grid-column:span 2}
+  main #trilhas .p2-grid>.p2-card:nth-last-child(3){grid-column:2/span 2}
+  main .p12-axes{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+@media(max-width:999px){
+  main .p12-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main .p2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main #trilhas .p2-grid>.p2-card:last-child{grid-column:1/-1;max-width:calc(50% - 6px);width:100%;justify-self:center}
+  main .p2-form-layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  :root{--ss-space-grid:10px;--ss-space-card:14px;--ss-space-section:20px}
+  main .p12-card-grid,main .p2-grid,main .p2-steps,main .p2-fields{grid-template-columns:minmax(0,1fr)}
+  main #trilhas .p2-grid>.p2-card:last-child{grid-column:auto;max-width:none}
+  main .p12-hero h1{font-size:clamp(1.65rem,6vw,2rem)}
+  main .p12-section h2{font-size:1.45rem}
+  main .p12-card>.p12-btn,main .p2-form .p12-btn,main .p2-actions>*{width:100%;min-height:46px}
+  main .p2-form .p2-fields{grid-template-columns:minmax(0,1fr)}
+  main .p2-wide{grid-column:auto}
+  main .p12-card .p12-link{min-height:44px;display:flex;align-items:center;justify-content:center}
+  main .gnav a,main .tabs button{min-height:44px}
+  .p12-nav .p12-wrap{gap:5px 10px}
+  .p12-nav nav{gap:2px 12px}
+  .p12-nav nav a{padding:8px 0}
+  .p12-footer{text-align:center}
+  .p12-footer .p12-wrap{justify-content:center}
+}
